@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Sign In</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .login-btn {
+            width: 100%;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+        .login-panel h1 { font-size: 2rem; margin-bottom: 2rem; }
+    </style>
+</head>
+<body>
+    <div id="dynamic-bg" class="bg-overlay" style="background-image: url('https://assets.nflxext.com/ffe/siteui/vlv3/9d3533b2-0e2b-40b2-95e0-eca797975445/778fe7e4-245c-4f7f-a681-67fdff7f6ebd/US-en-20240311-popsignuptwoweeks-perspective_alpha_website_large.jpg')"></div>
+    <div class="vignette"></div>
+
+    <header>
+        <a href="/">
+            <div class="logo">
+                <svg viewBox="0 0 111 30" class="netflix-logo" aria-hidden="true">
+                    <path d="M105.062 14.28L111 30c-1.75-.25-3.499-.563-5.28-.845l-3.345-8.686-3.437 7.969c-1.687-.282-3.344-.376-5.031-.595l6.031-13.75L94.468 0h5.063l3.062 7.874L105.875 0h5.125l-5.938 14.28zM90.47 0h-4.594v27.25c1.5.094 3.062.156 4.594.343V0zm-8.563 26.937c-4.187-.281-8.375-.53-12.656-.625V0h4.687v21.875c2.688.062 5.375.28 8.031.593v4.469zM68.125 0h-4.594v26.062c1.469-.062 2.938-.156 4.438-.28V0zm-11.844 25.594c-4.625-.188-9.281-.313-13.906-.313V0h4.688v20.469c3.093 0 6.187.031 9.219.125v4.999zM42.22 0h-4.531v25.25c-5.188.093-10.375.28-15.563.562v-4.656c3.844-.22 7.688-.344 11.531-.438V15.22H24.312v-4.532h9.344V4.53H21.437V0h20.783zm-27.155 0c-1.75 0-3.438.031-5.125.063L2.406 14.406H2.344V.28C1.531.312.75.344 0 .406v27.468c1.688 0 3.375.031 5.063.063l7.656-14.219h.063v14.469c1.656.031 3.281.093 4.938.156V0z" fill="#E50914"></path>
+                </svg>
+            </div>
+        </a>
+    </header>
+
+    <main class="container">
+        <div class="login-panel">
+            <h1>Sign In</h1>
+            <form action="/login" method="POST">
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Email or phone number</label>
+                    <input type="text" name="email" required placeholder="admin" style="padding: 16px; background: #333; border: none;">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required placeholder="admin" style="padding: 16px; background: #333; border: none;">
+                </div>
+                
+                <button type="submit" class="primary-btn login-btn">Sign In</button>
+            </form>
+            <p style="margin-top: 20px; color: #b3b3b3; font-size: 0.9rem;">
+                New to Netflix Churn Predictor? <span style="color: white; cursor: pointer;">Sign up now.</span>
+            </p>
+        </div>
+    </main>
+</body>
+</html>

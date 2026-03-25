@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Churn Predictor</title>
+    <!-- Modern Font: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Dynamic Background Swapper Overlay -->
+    <div id="dynamic-bg" class="bg-overlay"></div>
+    <div class="vignette"></div>
+
+    <header style="display: flex; justify-content: space-between; align-items: center; padding: 2rem 5%; position: relative; z-index: 10;">
+        <div style="display: flex; align-items: center; gap: 40px;">
+            <a href="/">
+                <div class="logo">
+                    <!-- Netflix SVG Logo -->
+                    <svg viewBox="0 0 111 30" class="netflix-logo" aria-hidden="true" style="width: 130px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));">
+                        <path d="M105.062 14.28L111 30c-1.75-.25-3.499-.563-5.28-.845l-3.345-8.686-3.437 7.969c-1.687-.282-3.344-.376-5.031-.595l6.031-13.75L94.468 0h5.063l3.062 7.874L105.875 0h5.125l-5.938 14.28zM90.47 0h-4.594v27.25c1.5.094 3.062.156 4.594.343V0zm-8.563 26.937c-4.187-.281-8.375-.53-12.656-.625V0h4.687v21.875c2.688.062 5.375.28 8.031.593v4.469zM68.125 0h-4.594v26.062c1.469-.062 2.938-.156 4.438-.28V0zm-11.844 25.594c-4.625-.188-9.281-.313-13.906-.313V0h4.688v20.469c3.093 0 6.187.031 9.219.125v4.999zM42.22 0h-4.531v25.25c-5.188.093-10.375.28-15.563.562v-4.656c3.844-.22 7.688-.344 11.531-.438V15.22H24.312v-4.532h9.344V4.53H21.437V0h20.783zm-27.155 0c-1.75 0-3.438.031-5.125.063L2.406 14.406H2.344V.28C1.531.312.75.344 0 .406v27.468c1.688 0 3.375.031 5.063.063l7.656-14.219h.063v14.469c1.656.031 3.281.093 4.938.156V0z" fill="#E50914"></path>
+                    </svg>
+                </div>
+            </a>
+            <nav style="display: flex; align-items: center; gap: 30px;">
+                <a href="/dashboard" style="color: #e5e5e5; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: color 0.3s ease;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#e5e5e5'">Home</a>
+                <a href="#" style="color: #b3b3b3; text-decoration: none; font-weight: 500; font-size: 1.1rem; transition: color 0.3s ease;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#b3b3b3'">About</a>
+            </nav>
+        </div>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <a href="mailto:nifil159@gamil.com" style="color: #b3b3b3; text-decoration: none; font-weight: 500; font-size: 1rem; transition: color 0.3s ease;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#b3b3b3'">Contact</a>
+            <a href="/logout" class="logout-btn">Sign Out</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="glass-panel">
+            <h1>Predict Subscriber Churn</h1>
+            <p class="subtitle">Enter customer details below to see if they're likely to cancel their subscription.</p>
+            
+            <form id="churnForm">
+                <div class="grid-form">
+                    <!-- Column 1 -->
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="age" required placeholder="e.g. 35">
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="gender" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <select id="country" required>
+                            <option value="USA">USA</option>
+                            <option value="India">India</option>
+                            <option value="UK">UK</option>
+                            <option value="Canada">Canada</option>
+                            <option value="France">France</option>
+                            <option value="Germany">Germany</option>
+                            <option value="Australia">Australia</option>
+                            <option value="Japan">Japan</option>
+                            <option value="Spain">Spain</option>
+                            <option value="Brazil">Brazil</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Account Age (Months)</label>
+                        <input type="number" id="account_age_months" required placeholder="e.g. 24">
+                    </div>
+                    <div class="form-group">
+                        <label>Subscription Type</label>
+                        <select id="subscription_type" required>
+                            <option value="Basic">Basic</option>
+                            <option value="Standard">Standard</option>
+                            <option value="Premium">Premium</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Monthly Fee ($)</label>
+                        <input type="number" step="any" id="monthly_fee" required placeholder="14.99">
+                    </div>
+                    
+                    <!-- Column 2 -->
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select id="payment_method" required>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Debit Card">Debit Card</option>
+                            <option value="PayPal">PayPal</option>
+                            <option value="UPI">UPI</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Primary Device</label>
+                        <select id="primary_device" required>
+                            <option value="Smart TV">Smart TV</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="Mobile">Mobile</option>
+                            <option value="Tablet">Tablet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Devices Used (Count)</label>
+                        <input type="number" id="devices_used" required placeholder="e.g. 3">
+                    </div>
+                    <div class="form-group">
+                        <label>Avg Watch Time (Mins)</label>
+                        <input type="number" id="avg_watch_time_minutes" required placeholder="120">
+                    </div>
+                    <div class="form-group">
+                        <label>Watch Sessions / Week</label>
+                        <input type="number" id="watch_sessions_per_week" required placeholder="5">
+                    </div>
+                    <div class="form-group">
+                        <label>Binge Watch Sessions</label>
+                        <input type="number" id="binge_watch_sessions" required placeholder="2">
+                    </div>
+
+                    <!-- Column 3 -->
+                    <div class="form-group">
+                        <label>Completion Rate (%)</label>
+                        <input type="number" id="completion_rate" required placeholder="80">
+                    </div>
+                    <div class="form-group">
+                        <label>Rating Given</label>
+                        <input type="number" step="any" id="rating_given" required placeholder="4.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Content Interactions</label>
+                        <input type="number" id="content_interactions" required placeholder="45">
+                    </div>
+                    <div class="form-group">
+                        <label>Recommendation Clicks</label>
+                        <input type="number" id="recommendation_click_rate" required placeholder="12">
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>Days Since Last Login</label>
+                        <input type="number" id="days_since_last_login" required placeholder="2">
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <button type="submit" class="primary-btn">Analyze Subscriber <span class="arrow">→</span></button>
+                    <div id="loader" class="loader hidden"></div>
+                </div>
+            </form>
+
+            <div id="resultBox" class="result-box hidden">
+                <h3>Prediction Result</h3>
+                <h2 id="predictionResult">Evaluating...</h2>
+            </div>
+        </div>
+    </main>
+
+    <!-- Report Issue Floating Button -->
+    <button id="reportIssueBtn" class="floating-btn">⚠️ Report Issue</button>
+
+    <!-- Report Issue Modal -->
+    <div id="reportModal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <span class="close-btn">&times;</span>
+            <h2>Report an Issue</h2>
+            <form id="reportForm">
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Describe the problem</label>
+                    <textarea id="issueDescription" rows="5" required placeholder="What went wrong?"></textarea>
+                </div>
+                <button type="submit" class="primary-btn">Submit Report</button>
+            </form>
+            <p id="reportFeedback" class="hidden text-green" style="margin-top:15px; font-weight:600;">✅ Issue reported successfully!</p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

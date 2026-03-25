@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Churn Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --netflix-red: #E50914;
+            --netflix-red-hover: #C11119;
+            --dark-bg: #141414;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            background-color: #000;
+            color: #fff;
+            height: 100%;
+        }
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.8) 100%),
+                        url('https://assets.nflxext.com/ffe/siteui/vlv3/9134db96-10d6-4a64-a619-a21da22f8999/a449fabb-05e4-4c8a-b062-b0bec7d03085/IN-en-20240115-trifectadaily-perspective_alpha_website_large.jpg') center/cover no-repeat;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 1;
+        }
+        header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 90%;
+        }
+        .logo-svg {
+            width: 150px;
+            fill: var(--netflix-red);
+        }
+        .sign-in-btn {
+            background-color: var(--netflix-red);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+        .sign-in-btn:hover {
+            background-color: var(--netflix-red-hover);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 0 0 1rem;
+            max-width: 800px;
+            line-height: 1.1;
+        }
+        p.subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin: 0 0 1.5rem;
+        }
+        p.cta-text {
+            font-size: 1.25rem;
+            margin: 0 0 1rem;
+        }
+        .cta-form {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            width: 100%;
+            max-width: 600px;
+        }
+        .cta-form input {
+            flex: 1;
+            padding: 15px 20px;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            outline: none;
+        }
+        .cta-form input:focus {
+            border-color: white;
+        }
+        .cta-form button {
+            background-color: var(--netflix-red);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+        .cta-form button:hover {
+            background-color: var(--netflix-red-hover);
+        }
+        .cta-form button svg {
+            width: 20px;
+            fill: white;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            p.subtitle { font-size: 1.25rem; }
+            p.cta-text { font-size: 1.1rem; }
+            .cta-form { flex-direction: column; }
+            .cta-form input { width: 100%; box-sizing: border-box; }
+            .cta-form button { width: 100%; justify-content: center; margin-top: 10px; }
+            .logo-svg { width: 100px; }
+            header { padding: 15px 5%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="hero-overlay"></div>
+        <header>
+            <svg viewBox="0 0 111 30" class="logo-svg" aria-hidden="true">
+                <path d="M105.062 14.28L111 30c-1.75-.25-3.499-.563-5.28-.845l-3.345-8.686-3.437 7.969c-1.687-.282-3.344-.376-5.031-.595l6.031-13.75L94.468 0h5.063l3.062 7.874L105.875 0h5.125l-5.938 14.28zM90.47 0h-4.594v27.25c1.5.094 3.062.156 4.594.343V0zm-8.563 26.937c-4.187-.281-8.375-.53-12.656-.625V0h4.687v21.875c2.688.062 5.375.28 8.031.593v4.469zM68.125 0h-4.594v26.062c1.469-.062 2.938-.156 4.438-.28V0zm-11.844 25.594c-4.625-.188-9.281-.313-13.906-.313V0h4.688v20.469c3.093 0 6.187.031 9.219.125v4.999zM42.22 0h-4.531v25.25c-5.188.093-10.375.28-15.563.562v-4.656c3.844-.22 7.688-.344 11.531-.438V15.22H24.312v-4.532h9.344V4.53H21.437V0h20.783zm-27.155 0c-1.75 0-3.438.031-5.125.063L2.406 14.406H2.344V.28C1.531.312.75.344 0 .406v27.468c1.688 0 3.375.031 5.063.063l7.656-14.219h.063v14.469c1.656.031 3.281.093 4.938.156V0z" fill="currentColor"></path>
+            </svg>
+            <a href="/login" class="sign-in-btn">Sign In</a>
+        </header>
+
+        <div class="hero-content">
+            <h1>Predict Netflix Subscriber Churn.</h1>
+            <p class="subtitle">Analyze user behavior and retention patterns instantly.</p>
+            <p class="cta-text">Ready to analyze? Enter your email to begin your prediction journey.</p>
+            
+            <form class="cta-form" action="/login" method="GET">
+                <input type="email" placeholder="Email address" required>
+                <button type="submit">
+                    Get Started
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.29 15.88L13.17 12 9.29 8.12a.996.996 0 111.41-1.41l4.59 4.59c.39.39.39 1.02 0 1.41l-4.59 4.59a.996.996 0 01-1.41-1.41z"></path></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

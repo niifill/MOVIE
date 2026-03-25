@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .result-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 100px);
+            text-align: center;
+            flex-direction: column;
+            z-index: 10;
+            position: relative;
+        }
+        .prediction-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 4rem;
+            max-width: 800px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+            animation: scaleUp 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .result-title {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #b3b3b3;
+            margin-bottom: 1rem;
+        }
+        .result-main {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+        .is-retained {
+            color: #2ecc71;
+            text-shadow: 0 0 20px rgba(46, 204, 113, 0.3);
+        }
+        .is-churn {
+            color: var(--netflix-red);
+            text-shadow: 0 0 20px rgba(229, 9, 20, 0.4);
+        }
+        .action-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .secondary-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .secondary-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+    {% set is_churn = 'Churns' in prediction %}
+    
+    {% if is_churn %}
+    <div id="dynamic-bg" class="bg-overlay" style="background-image: url('https://assets.nflxext.com/ffe/siteui/vlv3/5e16108c-fd30-46de-9bb8-0b4e1bbbc509/2d69e46a-72ef-4d3f-b352-71089bc21bf9/US-en-20240205-popsignuptwoweeks-perspective_alpha_website_small.jpg'); filter: grayscale(50%) brightness(0.6);"></div>
+    {% else %}
+    <div id="dynamic-bg" class="bg-overlay" style="background-image: url('https://assets.nflxext.com/ffe/siteui/vlv3/d1532433-07b1-4e39-a920-0f08b81a489e/67033404-2df8-42e0-a5a0-4c8288b4da2c/IN-en-20231120-popsignuptwoweeks-perspective_alpha_website_large.jpg')"></div>
+    {% endif %}
+    
+    <div class="vignette" style="background: radial-gradient(circle, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.95) 100%);"></div>
+
+    <header>
+        <a href="/">
+            <div class="logo">
+                <svg viewBox="0 0 111 30" class="netflix-logo" aria-hidden="true">
+                    <path d="M105.062 14.28L111 30c-1.75-.25-3.499-.563-5.28-.845l-3.345-8.686-3.437 7.969c-1.687-.282-3.344-.376-5.031-.595l6.031-13.75L94.468 0h5.063l3.062 7.874L105.875 0h5.125l-5.938 14.28zM90.47 0h-4.594v27.25c1.5.094 3.062.156 4.594.343V0zm-8.563 26.937c-4.187-.281-8.375-.53-12.656-.625V0h4.687v21.875c2.688.062 5.375.28 8.031.593v4.469zM68.125 0h-4.594v26.062c1.469-.062 2.938-.156 4.438-.28V0zm-11.844 25.594c-4.625-.188-9.281-.313-13.906-.313V0h4.688v20.469c3.093 0 6.187.031 9.219.125v4.999zM42.22 0h-4.531v25.25c-5.188.093-10.375.28-15.563.562v-4.656c3.844-.22 7.688-.344 11.531-.438V15.22H24.312v-4.532h9.344V4.53H21.437V0h20.783zm-27.155 0c-1.75 0-3.438.031-5.125.063L2.406 14.406H2.344V.28C1.531.312.75.344 0 .406v27.468c1.688 0 3.375.031 5.063.063l7.656-14.219h.063v14.469c1.656.031 3.281.093 4.938.156V0z" fill="#E50914"></path>
+                </svg>
+            </div>
+        </a>
+        <a href="/dashboard" class="secondary-btn">New Prediction</a>
+    </header>
+
+    <main class="result-container">
+        <div class="prediction-card">
+            <h3 class="result-title">Subscriber Analysis Complete</h3>
+            <h1 class="result-main {% if is_churn %}is-churn{% else %}is-retained{% endif %}">
+                {{ prediction }}
+            </h1>
+            
+            <p style="color: #ccc; line-height: 1.6; font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+                {% if is_churn %}
+                This subscriber shows high warning signs of canceling their membership. It is recommended to offer them a targeted retention promotion immediately.
+                {% else %}
+                This subscriber is highly engaged and exhibits traits of a long-term loyal user. No immediate retention intervention is required at this time.
+                {% endif %}
+            </p>
+            
+            <div class="action-btns">
+                <a href="/dashboard" class="primary-btn">Analyze Another User &rarr;</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
